@@ -49,11 +49,14 @@ every session (what changed, what's pending, new decisions).
 
 From `bellas-musica/`:
 - `npm test` (about 193 unit tests; `test/sim.test.js` is a booking simulator).
+- All browser tests in one go: `node e2e/run-all.mjs` (prints PASS/FAIL per file and a summary). It uses Microsoft
+  Edge on Windows and `/opt/pw-browsers/chromium` elsewhere (or set `PW_CHROMIUM`).
 - Browser tests: every `e2e/e2e*.mjs` file run with `node`, plus `e2e/xss.mjs`, `e2e/a11y.mjs` (needs axe-core; set
   `AXE` to its `axe.min.js`), the monkey and touch tests, and preflight. `e2e/app-images.mjs` regenerates the store
   and share images (needs `npm run tryout -- --reset` running on port 3000).
-- A full clean run last passed twice on 2026-11-20 (193 unit, 591 browser checks, 600 random monkey actions, touch,
-  preflight with no blocking problems).
+- A full clean run last passed twice on 2026-11-30 on the Windows PC (193 unit; all 29 browser files incl. xss, a11y,
+  touch, monkey and preflight; 316 counted checks). The newest axe-core also checks that a button's spoken name contains
+  its visible words (WCAG 2.5.3); the Don Chuy and ES buttons were fixed for it.
 
 ## Current state (2026-11-30)
 
@@ -64,8 +67,8 @@ From `bellas-musica/`:
   (`RESEND_API_KEY`, so password-reset emails don't go out), real Stripe payments, Twilio texts.
 - Xavier now has a Windows PC and the Claude in Chrome extension.
 - Windows PC set up 2026-11-30: repo at `Documents\HQ`, Git + Node 22 installed. The clone needs `core.autocrlf=false`
-  (otherwise 6 unit tests fail on a stray CR character at line ends). Browser tests are hard-wired to `/opt/pw-browsers/chromium` (cloud path),
-  so they don't run on the PC yet.
+  (otherwise 6 unit tests fail on a stray CR character at line ends). Browser tests run on the PC with
+  Microsoft Edge (one-time setup: `npm install -g playwright axe-core`).
 - 2026-11-30 compliance check of 20 items: most already done. Fixed: tip box now mentions the 2.9% + 30¢ card cost;
   homepage vendor count skips sample listings; quote button says "Send my request". Also added Matterport and Kuula
   (venue virtual tours) to the Privacy page; Terms and Privacy are now version 2026-11-30.

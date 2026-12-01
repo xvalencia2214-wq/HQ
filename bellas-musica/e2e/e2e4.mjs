@@ -9,7 +9,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const shots = process.argv[2] || "";
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const S = await startApp({ DEMO_SEED: "0", ADMIN_EMAILS: "boss@example.com" });
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const problems = [];
 let step = 0, failed = 0;
 const ok = (name, cond) => { step++; if (!cond) failed++; console.log(`${cond ? "PASS" : "FAIL"} ${name}`); };

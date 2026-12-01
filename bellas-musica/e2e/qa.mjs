@@ -14,7 +14,7 @@ const S = await startApp();
 const { id } = await seedMarketplace(S);
 
 // ---- screenshots ----
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const VP = { land: { width: 1024, height: 768 }, port: { width: 820, height: 1180 }, phone: { width: 390, height: 844 } };
 async function person(vp, login) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });

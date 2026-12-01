@@ -22,7 +22,7 @@ const ana = client(S.base); await ana.post("/api/auth/login", { email: "ana@qa.t
 await ana.post(`/api/favorites/${id}`, {}); await ana.post("/api/shortlists", { title: "Monkey list" });
 await ana.post("/api/requests", { event: "Wedding", date: inDays(25), guests: 80, hours: 3, zip: "60608" });
 
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const problems = new Map();
 const note = (who, kind, msg) => { const k = `${kind}: ${msg}`.slice(0, 300); const e = problems.get(k) || { who: new Set(), n: 0 }; e.who.add(who); e.n++; problems.set(k, e); };
 

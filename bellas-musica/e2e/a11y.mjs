@@ -9,7 +9,7 @@ const axeSrc = fs.readFileSync(process.env.AXE, "utf8");
 
 const S = await startApp({ ADMIN_EMAILS: "owner@qa.test" });
 const { id } = await seedMarketplace(S);
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 
 async function person(login, vp = { width: 900, height: 1100 }) {
   const ctx = await browser.newContext({ viewport: vp });

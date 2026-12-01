@@ -54,7 +54,7 @@ try {
   }
   console.log("refused by the server (safe):", refused.length ? "\n  " + refused.join("\n  ") : "none");
 
-  const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+  const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
   const bad = [], shown = [];
   async function sweep(who, email, routes) {
     const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 } });

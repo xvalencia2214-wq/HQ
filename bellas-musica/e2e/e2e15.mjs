@@ -11,7 +11,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const shots = process.argv[2] || "";
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const S = await startApp({ DEMO_SEED: "0", WEATHER: "0", ANDROID_PACKAGE: "com.bellasmusica.app", ANDROID_SHA256: "AA:BB:CC", APP_STORE_URL: "https://apps.apple.com/us/app/id123" });
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const problems = [];
 let failed = 0, nav = 0;
 const ok = (name, cond) => { if (!cond) failed++; console.log(`${cond ? "PASS" : "FAIL"} ${name}`); };

@@ -18,7 +18,7 @@ const weather = http.createServer((req, res) => {
 });
 await new Promise((r) => weather.listen(0, r));
 const S = await startApp({ DEMO_SEED: "0", WEATHER_API_BASE: `http://127.0.0.1:${weather.address().port}` });
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const problems = [];
 let step = 0, failed = 0, nav = 0;
 const ok = (name, cond) => { step++; if (!cond) failed++; console.log(`${cond ? "PASS" : "FAIL"} ${name}`); };

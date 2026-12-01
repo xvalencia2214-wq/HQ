@@ -121,7 +121,7 @@ export function refreshChuy() {
   const off = !state.meta || state.meta.helper === "off" || /^#\/(office|flyer)\b/.test(location.hash);
   fab.hidden = off;
   if (off && open) setChuy(false);
-  fab.setAttribute("aria-label", t("chuy.open"));
+  fab.setAttribute("aria-label", `${t("chuy.fab")} ${t("chuy.open")}`); // starts with the visible "Help?" so voice control finds it (WCAG 2.5.3)
   fab.querySelector(".chuy-fab-l").textContent = t("chuy.fab");
   $("chuy-sub").textContent = t("chuy.sub");
   $("chuy-in").placeholder = t("chuy.placeholder"); $("chuy-in").setAttribute("aria-label", t("chuy.label"));

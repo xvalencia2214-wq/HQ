@@ -11,7 +11,7 @@ const shots = process.argv[2] || "";
 if (shots) fs.mkdirSync(shots, { recursive: true });
 
 const S = await startApp({ ADMIN_EMAILS: "olga@example.com" });
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const problems = [];
 let step = 0, failed = 0, O, C;
 const ok = (name, cond) => { step++; if (!cond) failed++; console.log(`${cond ? "PASS" : "FAIL"} ${name}`); };

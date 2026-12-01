@@ -48,7 +48,7 @@ export async function landing(app) {
         <a href="#/">${esc(t("land.nav.find"))}</a><a href="#/party">${esc(t("land.nav.party"))}</a><a href="${groupsHref}">${esc(t("land.nav.groups"))}</a>
       </nav>
       <div class="lp-nav-r">
-        <button type="button" class="lp-lang" id="lp-lang" aria-label="Español / English">${lang() === "es" ? "EN" : "ES"}</button>
+        <button type="button" class="lp-lang" id="lp-lang" aria-label="${lang() === "es" ? "EN" : "ES"}: Español / English">${lang() === "es" ? "EN" : "ES"}</button>
         ${user ? `<a class="lp-pill" href="#/bookings">${esc(user.name.split(" ")[0])}</a>` : `<a class="lp-link" href="#/login">${esc(t("land.nav.login"))}</a><a class="lp-pill mag" href="#/signup">${esc(t("land.nav.start"))}</a>`}
       </div>
     </header>

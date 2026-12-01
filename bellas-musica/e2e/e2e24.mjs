@@ -21,7 +21,7 @@ const fake = http.createServer(async (req, res) => {
 });
 await new Promise((r) => fake.listen(0, "127.0.0.1", r));
 const S = await startApp({ WEATHER: "0", AI_TRANSLATE: "1", ANTHROPIC_API_KEY: "sk-ant-test", ANTHROPIC_BASE_URL: `http://127.0.0.1:${fake.address().port}` });
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const problems = []; let failed = 0, n = 0;
 const ok = (name, c) => { if (!c) failed++; console.log(`${c ? "PASS" : "FAIL"} ${name}`); };
 async function phone(lang) {

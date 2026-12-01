@@ -15,7 +15,7 @@ const d = inDays(18);
 const icsSrv = http.createServer((req, res) => { res.writeHead(200, { "Content-Type": "text/calendar" }); res.end(`BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:${d.replace(/-/g, "")}\r\nSUMMARY:Busy\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n`); });
 await new Promise((r) => icsSrv.listen(0, r));
 const S = await startApp({ DEMO_SEED: "0", WEATHER: "0", ADMIN_EMAILS: "boss@example.com", ICS_ALLOW_HTTP: "1", TWILIO_WHATSAPP_FROM: "+15550002222" });
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const problems = [];
 let step = 0, failed = 0, nav = 0;
 const ok = (name, cond) => { step++; if (!cond) failed++; console.log(`${cond ? "PASS" : "FAIL"} ${name}`); };

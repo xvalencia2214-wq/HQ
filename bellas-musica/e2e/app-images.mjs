@@ -16,7 +16,7 @@ const hatOnly = svg.replace(/<rect[^>]*\/>/g, ""); // the sombrero without its r
 const CREAM = "radial-gradient(circle at 50% 35%,#ffffff,#f7f1e3 80%)"; // the logo's own background, full bleed
 const dataUrl = (s) => "data:image/svg+xml;base64," + Buffer.from(s).toString("base64");
 
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const page = await browser.newPage();
 async function render(file, size, html) {
   await page.setViewportSize({ width: size, height: size });

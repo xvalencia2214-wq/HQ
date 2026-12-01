@@ -8,7 +8,7 @@ const hooks = [];
 const hook = http.createServer(async (req, res) => { let raw = ""; for await (const c of req) raw += c; hooks.push(JSON.parse(raw || "{}").text || ""); res.end("ok"); });
 await new Promise((r) => hook.listen(0, r));
 const S = await startApp({ ALERT_WEBHOOK_URL: `http://127.0.0.1:${hook.address().port}/h` });
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 let step = 0, failed = 0;
 const ok = (name, cond) => { step++; if (!cond) failed++; console.log(`${cond ? "PASS" : "FAIL"} ${name}`); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));

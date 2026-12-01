@@ -9,7 +9,7 @@ const S = await startApp({ RATE_FEEDEVENT: "100000" });
 const { id } = await seedMarketplace(S);
 const o2 = client(S.base); await o2.signup("t2@qa.test", "Otro Dueño Dos");
 for (const n of ["Touch Norteño A", "Touch Banda B", "Touch Trío C"]) await makeGroup(o2, { name: n, dates: [inDays(25)], extra: { video_url: "https://youtu.be/dQw4w9WgXcQ" } }).catch(() => {});
-const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
+const browser = await chromium.launch({ ...(process.platform === "win32" && !process.env.PW_CHROMIUM ? { channel: "msedge" } : { executablePath: process.env.PW_CHROMIUM || "/opt/pw-browsers/chromium" }), args: ["--no-sandbox"] });
 const UA = "Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1";
 let step = 0, failed = 0;
 const ok = (name, cond) => { step++; if (!cond) failed++; console.log(`${cond ? "PASS" : "FAIL"} ${name}`); };
