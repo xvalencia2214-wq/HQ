@@ -40,7 +40,7 @@ export const EN2 = {
   "rq.privacy": "We never share your phone or email with groups. They answer you here.", "rq.hasAcct": "I already have an account", "rq.newAcct": "Create a new account instead", "rq.sendAcct": "Create account and send",
   // get quotes + booked-here count
   "nav.quotes": "Get quotes", "rq.title": "Get quotes for your event", "rq.sub": "Tell us about your event once. We send it to up to 5 groups that are actually free that day, fit your guest count and play your kind of event. They reply with a price.",
-  "rq.note": "Anything the group should know? (optional)", "rq.notePh": "Outdoor patio, we want Las Mañanitas at midnight…", "rq.send": "Send to the best groups",
+  "rq.note": "Anything the group should know? (optional)", "rq.notePh": "Outdoor patio, we want Las Mañanitas at midnight…", "rq.send": "Send my request",
   "rq.p1": "Only groups that are free that day see it, never a blast to everyone.", "rq.p2": "It's free. Groups don't pay for requests either.", "rq.p3": "No deposit until you pick a group and book.",
   "rq.sent": "Sent to {n} groups. Replies will show here.", "rq.none": "No group that fits is free that day near that ZIP.", "rq.wider": "Search with more flexibility",
   "rq.yours": "Your requests", "rq.summary": "{guests} guests · sent to {n} · {a} answered", "rq.waiting": "Waiting for a reply", "rq.replied": "Replied in {n} min. See your messages.", "rq.gone": "No longer available", "rq.open": "Open profile",
@@ -155,7 +155,7 @@ export const ES2 = {
   "rq.min": "Mínimo ($)", "rq.max": "Máximo ($)", "rq.stage.any": "Omitir", "rq.stage.just-looking": "Solo estoy mirando", "rq.stage.comparing": "Comparando opciones", "rq.stage.ready": "Listo para reservar",
   "rq.privacy": "Nunca compartimos tu teléfono ni tu correo con los grupos. Ellos te responden aquí.", "rq.hasAcct": "Ya tengo una cuenta", "rq.newAcct": "Mejor crear una cuenta nueva", "rq.sendAcct": "Crear cuenta y enviar",
   "nav.quotes": "Cotizaciones", "rq.title": "Pide cotizaciones para tu evento", "rq.sub": "Cuéntanos de tu evento una sola vez. Lo enviamos hasta a 5 grupos que de verdad están libres ese día, caben tus invitados y tocan tu tipo de evento. Ellos te responden con un precio.",
-  "rq.note": "¿Algo que el grupo deba saber? (opcional)", "rq.notePh": "Patio al aire libre, queremos Las Mañanitas a medianoche…", "rq.send": "Enviar a los mejores grupos",
+  "rq.note": "¿Algo que el grupo deba saber? (opcional)", "rq.notePh": "Patio al aire libre, queremos Las Mañanitas a medianoche…", "rq.send": "Enviar mi solicitud",
   "rq.p1": "Solo lo ven grupos libres ese día, nunca se manda a todos.", "rq.p2": "Es gratis. Los grupos tampoco pagan por las solicitudes.", "rq.p3": "Sin depósito hasta que elijas un grupo y reserves.",
   "rq.sent": "Enviado a {n} grupos. Las respuestas aparecerán aquí.", "rq.none": "Ningún grupo que encaje está libre ese día cerca de ese código postal.", "rq.wider": "Buscar con más flexibilidad",
   "rq.yours": "Tus solicitudes", "rq.summary": "{guests} invitados · enviado a {n} · {a} respondieron", "rq.waiting": "Esperando respuesta", "rq.replied": "Respondió en {n} min. Mira tus mensajes.", "rq.gone": "Ya no está disponible", "rq.open": "Abrir perfil",

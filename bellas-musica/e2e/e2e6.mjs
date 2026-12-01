@@ -68,7 +68,7 @@ try {
   ok("Back keeps the answer you gave", (await C.locator("#f-date").inputValue()) === date);
   await next(C);
   await answer(C, { date, time: "6:00 PM", zip: "60608", guests: "150", size: "small", bmin: "500", bmax: "1500" }, { until: 6 }); // time, hours, ZIP, guests, size, budget
-  ok("the last screen says 'Send' (the account step is skipped when you're logged in)", (await stepText(C)) === "Step 9 of 9" && /Send to the best groups/.test(await C.locator("#wnext").innerText()));
+  ok("the last screen says 'Send' (the account step is skipped when you're logged in)", (await stepText(C)) === "Step 9 of 9" && /Send my request/.test(await C.locator("#wnext").innerText()));
   await C.selectOption("#f-stage", "ready"); await C.fill("#f-note", "Outdoor patio. Call 312-555-0199");
   await C.click("#wnext"); await C.waitForSelector(".rq-card");
   ok("sending shows the request with all 3 matching groups waiting", (await C.locator(".rq-card .req").count()) === 3 && (await C.locator(".rq-card").innerText()).includes("Waiting for a reply") && (await C.locator(".rq-card").innerText()).includes("sent to 3"));

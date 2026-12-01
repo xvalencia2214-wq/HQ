@@ -77,7 +77,7 @@ export async function landing(app) {
         </div>
         <dl class="lp-stats">
           <div><dt><span data-count="${Number(m.zip_count) || 0}">0</span></dt><dd>${esc(t("land.stat.zips"))}</dd></div>
-          <div><dt><span id="lp-gcount">0</span>+</dt><dd>${esc(t("land.stat.groups"))}</dd></div>
+          <div id="lp-gstat" hidden><dt><span id="lp-gcount">0</span>+</dt><dd>${esc(t("land.stat.groups"))}</dd></div>
           <div><dt>2</dt><dd>${esc(t("land.stat.langs"))}</dd></div>
         </dl>
       </div>
@@ -331,7 +331,9 @@ export async function landing(app) {
   ]);
   if (dead || !root.isConnected) return;
   const results = search.results || [];
-  countUp($("#lp-gcount"), results.length);
+  // only real businesses count: sample listings are not vendors, so they never make the number bigger (and with no real ones yet, the stat stays hidden)
+  const real = results.filter((r) => !r.demo).length;
+  if (real) { $("#lp-gstat").hidden = false; countUp($("#lp-gcount"), real); }
   // the cheapest "from" price per type, on the genre cards
   for (const el of $$("[data-from]")) {
     const k = el.dataset.from, prices = k === "food" || k === "rentals" ? [guides[k]?.low].filter(Boolean) : results.filter((g) => g.type === k).map((g) => g.from_cents).filter(Boolean);
