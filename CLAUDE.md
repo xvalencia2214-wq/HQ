@@ -67,8 +67,8 @@ From `bellas-musica/`:
   (otherwise 6 unit tests fail on a stray CR character at line ends). Browser tests are hard-wired to `/opt/pw-browsers/chromium` (cloud path),
   so they don't run on the PC yet.
 - 2026-11-30 compliance check of 20 items: most already done. Fixed: tip box now mentions the 2.9% + 30¢ card cost;
-  homepage vendor count skips sample listings; quote button says "Send my request". Waiting on a yes: add Matterport and
-  Kuula (venue virtual tours) to the Privacy page's "Sites that load content".
+  homepage vendor count skips sample listings; quote button says "Send my request". Also added Matterport and Kuula
+  (venue virtual tours) to the Privacy page; Terms and Privacy are now version 2026-11-30.
 
 ## Waiting on the owners (don't do these without a yes)
 
