@@ -126,6 +126,17 @@ Ask the accountant about anything marked "ask".
   - Is your platform fee subject to Illinois or Chicago tax? Services usually aren't, but ask.
   - Quarterly estimated taxes.
   - Stripe sends 1099-Ks to vendors who pass the IRS threshold. You don't send them yourself, but confirm.
+  - **Sales tax on what families book (decide before real payments).** Right now the app adds no tax: the checkout
+    shows the vendor's price, the deposit and the balance, with no tax line. Ask:
+    - "Illinois has a marketplace facilitator law. Does Bellísimas Fiestas have to collect and pay sales tax for
+      vendors who sell physical things through the app: catering and food, rentals (tents, tables, chairs,
+      inflatables), decorations?"
+    - "Which Chicago taxes apply: the restaurant tax on catering, the lease tax on rentals? And for vendors outside
+      Chicago?"
+    - "Live music, DJs, photographers and party staff are services. Are they tax-free, as we think?"
+    - "Should the tax show as its own line at checkout, or should vendors include it in their prices?"
+    - Once you have the answers, Claude can add them to the app (for example, a tax line only for the categories that
+      need it).
 - [ ] **Chicago business license** (ask): the city may require one even for an online business run from home.
 - [ ] **BOI report**: as of 2025, U.S.-formed companies no longer have to file it with FinCEN. Confirm with the
   accountant, since rules have changed several times.

@@ -83,3 +83,6 @@ From `bellas-musica/`:
   No change made.
 - From the IP-protection meeting notes (Ken): copyright line (suggested year 2026 and no "LLC" until it's filed), the ™
   page to notarize, "Illinois LLC 5.5" (unclear), who Melissa is, Schedule C vs Form 1065. All undecided.
+- Sales tax: the checkout adds no tax. Asking the accountant (in `docs/launch-legal-prep.md`, section 4, Taxes) whether
+  Illinois's marketplace facilitator law makes us collect it for catering, rentals and decorations, and about Chicago's
+  restaurant and lease taxes. Don't add a tax line until there's an answer.
