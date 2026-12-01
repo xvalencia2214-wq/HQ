@@ -63,7 +63,7 @@ From `bellas-musica/`:
 - Live site not yet open to the public: it's behind `PREVIEW_PASSWORD` on Render. Not yet set up: email sending
   (`RESEND_API_KEY`, so password-reset emails don't go out), real Stripe payments, Twilio texts.
 - Xavier now has a Windows PC and the Claude in Chrome extension.
-- Windows PC set up 2026-11-30: repo at `DocumentsHQ`, Git + Node 22 installed. The clone needs `core.autocrlf=false`
+- Windows PC set up 2026-11-30: repo at `Documents\HQ`, Git + Node 22 installed. The clone needs `core.autocrlf=false`
   (otherwise 6 unit tests fail on stray ). Browser tests are hard-wired to `/opt/pw-browsers/chromium` (cloud path),
   so they don't run on the PC yet.
 - 2026-11-30 compliance check of 20 items: most already done. Fixed: tip box now mentions the 2.9% + 30¢ card cost;
